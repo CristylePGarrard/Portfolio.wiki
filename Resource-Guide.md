@@ -2,6 +2,12 @@
 
 ### Python
 
+##### Flask
+
+If you wish to learn more about virtual environments here are a few helpful links. 
+- Click [here](https://pypi.org/project/Flask/) to go to the Flask package documentation 
+
+
 ##### Virtual Environments
 
 >Python applications will often use packages and modules that don’t come as part of the standard library. Applications will sometimes need a specific version of a library, because the application may require that a particular bug has been fixed or the application may be written using an obsolete version of the library’s interface.
