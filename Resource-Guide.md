@@ -10,3 +10,12 @@ If you wish to learn more about virtual environments here are a few helpful link
 
 I have notes about setting up and using the virtualenv library [here](https://github.com/CristylePGarrard/Portfolio/wiki/Virtual-Environments)
 
+### Javasript
+
+### SQL/NoSQL
+
+### GitHub
+
+##### GitHub Pages
+
+### Heroku
