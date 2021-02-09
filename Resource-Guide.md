@@ -56,3 +56,8 @@ Specify python version for environment
 $ virtualenv -p /usr/bin/python2.7 project2_py27
 ```
 
+Install packages from requirements.txt
+```bash
+$ pip install -r requirements.txt
+```
+
