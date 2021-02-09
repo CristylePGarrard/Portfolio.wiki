@@ -1,5 +1,6 @@
-### Python
+## Languages
 
+### Python
 
 ##### Virtual Environments
 
@@ -12,7 +13,11 @@ I have notes about setting up and using the virtualenv library [here](https://gi
 
 ### Javasript
 
+### Circuit Python
+
 ### SQL/NoSQL
+
+## Platforms
 
 ### GitHub
 
