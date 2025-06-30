@@ -36,6 +36,15 @@ I have notes about setting up and using the virtualenv library [here](https://gi
 
 ### GitHub
 
+##### Customizing Git Environment
+
+`/etc/gitconfig` values applied to every user on the system and all their repos. _--system_ reads and writes from this file
+
+`~/.gitconfig` or `~/.config/git/config` values applied personally to the user. _--global_ reads and writes to this file
+
+`config` values applied to specific git directory that the file is in
+
+`.git/config` will override `/etc/gitconfig` as each level overrides the values of the previous level
 ##### GitHub Pages
 
 ### Heroku
