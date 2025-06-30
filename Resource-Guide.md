@@ -60,6 +60,12 @@ git uses system default editor unless specified. I prefer to use vim
 
 `% man git-config`
 
+**Clone Repo**
+
+`% git clone https://github.com/... <dir name>`
+
+
+
 ##### GitHub Pages
 
 ### Heroku
