@@ -45,6 +45,21 @@ I have notes about setting up and using the virtualenv library [here](https://gi
 `config` values applied to specific git directory that the file is in
 
 `.git/config` will override `/etc/gitconfig` as each level overrides the values of the previous level
+
+**Identity**
+
+`% git config --global user.name "A. Wizard"`
+
+`% git config --global user.email "a_wizard@wizardmail.com"`
+
+**Editor**
+
+git uses system default editor unless specified. I prefer to use vim
+
+`% git config --global core.editor vim`
+
+`% man git-config`
+
 ##### GitHub Pages
 
 ### Heroku
