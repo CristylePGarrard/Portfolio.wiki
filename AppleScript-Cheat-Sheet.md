@@ -83,10 +83,17 @@ The AppleScript `repeat with...in...` statement is a control flow structure used
 
 Explanation
 - `repeat with loopVariable in aList` This initiates the loop.
-    - `loopVariable` This is a temporary variable that will hold the value of the current item from aList during each iteration of the loop. You do not need to declare this variable beforehand; AppleScript creates it implicitly.
-    - `aList` This is the list or collection of items you want to iterate through. It can be a literal list (e.g., {"apple", "banana", "cherry"}) or a variable holding a list.
-- `--statements to be executed for each item` This is the body of the loop, containing the commands that will be executed for each item in aList. Inside the loop, you can refer to the current item using loopVariable.
-- `end repeat` This marks the end of the repeat loop.
+    - `loopVariable` 
+      - This is a temporary variable that will hold the value of the current item from aList during each iteration of the loop. 
+      - You do not need to declare this variable beforehand; AppleScript creates it implicitly.
+    - `aList` 
+      - This is the list or collection of items you want to iterate through. 
+      - It can be a literal list (e.g., {"apple", "banana", "cherry"}) or a variable holding a list.
+- `--statements to be executed for each item` 
+  - This is the body of the loop, containing the commands that will be executed for each item in aList. 
+  - Inside the loop, you can refer to the current item using loopVariable.
+- `end repeat` 
+  - This marks the end of the repeat loop.
 
 ```shell
 repeat with loopVariable in aList
