@@ -17,9 +17,9 @@
 
 
 ---
-### More Information
+**More Information**
 
-### repeat with...from...to...by
+### `repeat with...from...to...by`
 
 In AppleScript, the repeat with statement with from and to allows for iterating a specific number of times, with a loop variable incrementing or decrementing through a defined range.
 
@@ -69,7 +69,7 @@ repeat with k from 1 to (count of myFruits)
 end repeat
 ```
 
-### repeat with...in...
+### `repeat with...in...`
 
 The AppleScript `repeat with...in...` statement is a control flow structure used to iterate over the items within a list or collection. This form of the repeat loop is particularly useful when you need to process each element of a list sequentially.
 
@@ -109,7 +109,7 @@ Important Considerations
   - Modifying the list you are iterating over withing the loop can lead to unexpected behavior. 
   - If you need to modify the list, it's often safer to create a new list or iterate over a copy
 
-### repeat until
+### `repeat until`
 
 The AppleScript repeat until statement executes a block of code repeatedly until a specified Boolean condition becomes true.
 
@@ -141,7 +141,7 @@ end repeat
 display dialog "Loop finished. Counter is now: " & counter
 ```
 
-### repeat while
+### `repeat while`
 
 In AppleScript, the `repeat while` statement repeatedly executes a block of code as long as a specified boolean condition remains `true`
 
@@ -163,7 +163,7 @@ How it Works
 - If the boolean expression evaluates to `false` at the beginning of an iteration, the loop terminates, and script execution resumes after `end repeat`
 - You can also use the `exit repeat` statement within the loop to prematurely terminate the loop based on an internal condition.
 
-### exit repeat
+### `exit repeat`
 
 In AppleScript, the `exit repeat` statement is used to terminate a repeat loop prematurely. 
 When `exit repeat` is encountered within a loop, the script execution immediately jumps to the statement following the `end repeat` of that loop.
