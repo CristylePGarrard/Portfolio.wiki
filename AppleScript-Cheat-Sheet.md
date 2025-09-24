@@ -309,7 +309,7 @@ tell application "Finder"
 end tell
 ```
 
-### `considering`, `ignoring`, `end considering` & `end ignoring`
+### `considering...end considering`  `ignoring...end ignoring`
 
 The `considering` `ignoring`, `end considering`, and `end ignoring` commands in AppleScript are used to control how certain operations, particularly string comparisons and interactions with applications, are performed within a block of code. 
 They allow you to specify which "attributes" should be taken into account or disregarded.
