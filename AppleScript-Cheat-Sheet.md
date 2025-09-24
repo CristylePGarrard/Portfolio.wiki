@@ -21,13 +21,21 @@
 
 ### `repeat with...from...to...by`
 
-In AppleScript, the repeat with statement with from and to allows for iterating a specific number of times, with a loop variable incrementing or decrementing through a defined range.
+In AppleScript, the `repeat with` statement with `from` and `to` allows for iterating a specific number of times, with a loop variable incrementing or decrementing through a defined range.
 
 Explanation:
-- loopVariable: This is a variable that will hold the current value of the iteration. It is automatically declared by AppleScript within the scope of the loop.
-- startValue: The initial value assigned to loopVariable at the beginning of the first iteration.
-- endValue: The value at which the loop will terminate. The loop continues as long as loopVariable is between startValue and endValue (inclusive).
-- by stepValue (Optional): This specifies the increment or decrement value for loopVariable in each iteration. If omitted, the stepValue defaults to 1. A negative stepValue can be used to count downwards.
+- loopVariable
+  - This is a variable that will hold the current value of the iteration. 
+  - It is automatically declared by AppleScript within the scope of the loop.
+- startValue
+  - The initial value assigned to loopVariable at the beginning of the first iteration.
+- endValue
+  - The value at which the loop will terminate. 
+  - The loop continues as long as loopVariable is between startValue and endValue (inclusive).
+- by stepValue (Optional)
+  - This specifies the increment or decrement value for loopVariable in each iteration. 
+  - If omitted, the stepValue defaults to 1. 
+  - A negative stepValue can be used to count downwards.
 
 ```shell
 repeat with loopVariable from startValue to endValue [by stepValue]
