@@ -309,7 +309,7 @@ tell application "Finder"
 end tell
 ```
 
-### `considering` `ignoring` `end considering` `end ignoring`
+### `considering`, `ignoring`, `end considering` & `end ignoring`
 
 The `considering` `ignoring`, `end considering`, and `end ignoring` commands in AppleScript are used to control how certain operations, particularly string comparisons and interactions with applications, are performed within a block of code. 
 They allow you to specify which "attributes" should be taken into account or disregarded.
@@ -327,7 +327,7 @@ repeat
 	set userPrompt to text returned of result
 	considering case
 		if "Hello" = userPrompt then
-			display dialog "you capitalized Hello! considering case example"
+			display dialog "You capitalized Hello! considering case example"
 		else
 			display dialog "You didn't capitalize hello or didn't say hello :P"
 		end if
