@@ -212,3 +212,234 @@ Explanation
 - `display dialog "Welcome, " & userName & "!"` After the loop is exited, this line displays a welcome message including the entered username.
 
 This script demonstrates how `exit repeat` can be used to break out of a loop based on a specific condition, in this case, ensuring the user provides input before proceeding.
+
+### `try...on error...end try`
+
+The `try...on error...end try` commands in AppleScript provide a mechanism for error handling, allowing a script to manage unexpected issues without crashing.
+
+- `try` 
+  - The `try` keyword initiates a block of code that AppleScript will monitor for errors. 
+  - Any statements placed between `try` and `on error` are considered part of this "protected" block.
+- `on error` 
+  - If an error occurs within the try block, the script immediately stops executing the remaining statements in that block and transfers control to the on error handler. 
+  - The error handler allows you to specify actions to be taken when an error is detected.
+  - You can also capture information about the error using the on error statement
+```shell
+on error errorMessage number errorNumber
+    -- Code to execute when an error occurs
+    -- errorMessage will contain a string describing the error
+    -- errorNumber will contain the numerical error code
+end try
+```
+- `end try` 
+  - This keyword marks the end of the `try` block and its associated on error handler. 
+  - After the `on error` handler completes, or if no error occurred within the try block, the script continues execution with the statement immediately following `end try`.
+
+Example 1
+```shell
+try
+    set x to 10 / 0 -- This will cause a division by zero error
+    display dialog "This line will not be reached if an error occurs."
+on error errText number errNum
+    display dialog "An error occurred: " & errText & " (Error " & errNum & ")"
+end try
+
+display dialog "Script continued after error handling."
+```
+
+Example 2
+```shell
+set userInput to display dialog "Enter a number:" default answer ""
+set myNumber to the text returned of userInput
+
+try
+	-- Attempt to coerce the input to a number
+	set myNumber to myNumber as number
+	display dialog "You entered a valid number: " & myNumber
+on error errorMessage number errorNumber
+	-- Handle the error if the input is not a valid number
+	display dialog "Error " & errorNumber & ": " & errorMessage & ". Please enter a valid number."
+end try
+```
+
+### `tell` `end tell`
+
+In AppleScript, the `tell` and `end tell` commands define a tell block, which is a fundamental structure for interacting with applications or other scriptable objects.
+
+`tell` This command initiates a `tell` block and specifies the target object for the subsequent commands within that block. 
+The target is typically an application (e.g., tell application "Finder"), but it can also be a specific object within an application (e.g., tell front window of application "Safari"). 
+All commands within the `tell` and `end tell` block are directed to this specified target.
+
+`end tell` This command marks the conclusion of a tell block. 
+It signals to AppleScript that the commands following `end tell` are no longer directed at the object specified in the preceding `tell` command.
+
+**Purpose of Tell Blocks**
+
+- Targeting Commands
+  - `tell` blocks allow you to send a series of commands to a specific application or object without having to repeatedly specify the target for each individual command. 
+  - This makes scripts more concise and readable.
+- Contextual Scope
+  - The commands within a `tell` block operate within the context of the target object. 
+  - For example, if you `tell` application "Finder", commands like make new folder or empty the trash will be interpreted and executed by the Finder.
+- Nested Tell Blocks
+  - You can nest `tell` blocks within each other to target increasingly specific objects. 
+  - For instance, you might `tell` application "Safari", then `tell` front window, then `tell` document 1 to manipulate a specific element within a web page.
+
+Example
+
+```shell
+tell application "Finder"
+    activate
+    make new folder at desktop with properties {name:"My AppleScript Folder"}
+end tell
+```
+
+### `considering` `ignoring` `end considering` `end ignoring`
+
+The `considering` `ignoring`, `end considering`, and `end ignoring` commands in AppleScript are used to control how certain operations, particularly string comparisons and interactions with applications, are performed within a block of code. 
+They allow you to specify which "attributes" should be taken into account or disregarded.
+
+- `considering` `end considering`
+  - This block instructs AppleScript to consider the specified attributes when executing the enclosed statements. 
+  - This means the attributes will be taken into account during operations like string comparisons or when sending commands to applications. 
+  
+  Example 
+```shell
+set userPrompt to ""
+
+repeat
+	display dialog "Please say hello" default answer ""
+	set userPrompt to text returned of result
+	considering case
+		if "Hello" = userPrompt then
+			display dialog "you capitalized Hello! considering case example"
+		else
+			display dialog "You didn't capitalize hello or didn't say hello :P"
+		end if
+	end considering
+end repeat
+
+display dialog "script complete"
+```
+
+- `ignoring` `end ignoring`
+  - This block instructs AppleScript to ignore the specified attributes when executing the enclosed statements. 
+  - This means the attributes will be disregarded during operations like string comparisons or when sending commands to applications. 
+
+  Example
+```shell
+set userPrompt to ""
+
+repeat
+	display dialog "Type Hello World with or without any spaces" default answer ""
+	set userPrompt to text returned of result
+	
+	ignoring white space
+		if "HelloWorld" = userPrompt then
+			display dialog "Yay for following directions!"
+		else
+			display dialog "Please re-read instructions"
+		end if
+	end ignoring
+end repeat
+display dialog "script complete!"
+```
+- `but considering` `but ignoring` (within `considering` or `ignoring` blocks)
+  - These clauses allow for more nuanced control by specifying attributes to be considered or ignored within the main block's context.
+  
+Example
+```shell
+repeat
+	display dialog "Type Hello, World!" default answer ""
+	set userPrompt to text returned of result
+	
+	-- First check: exact match including case and punctuation
+	if userPrompt is "Hello, World!" then
+		display dialog "Yay for following directions"
+		exit repeat
+	end if
+	
+	-- Second check: matches case but ignores punctuation
+	ignoring punctuation
+		considering case
+			if userPrompt is "Hello World" then
+				display dialog "Correct, considering case but ignoring punctuation."
+				exit repeat
+			end if
+		end considering
+	end ignoring
+	
+	-- Third check: ignores case and punctuation
+	ignoring punctuation
+		if userPrompt is "hello world" then
+			display dialog "Correct, ignoring case and punctuation."
+			exit repeat
+		end if
+	end ignoring
+	
+	-- Fourth check: ignores case, punctuation, and spaces
+	ignoring punctuation and white space
+		if userPrompt is "hello world" then
+			display dialog "Correct, ignoring case, punctuation and spaces."
+			exit repeat
+		end if
+	end ignoring
+	
+	-- If no matches were found, display the retry message
+	display dialog "Please re-read instructions"
+	
+end repeat
+
+display dialog "Script complete!"
+```
+- `end considering` `end ignoring`
+  - These keywords mark the end of the respective considering or ignoring blocks. 
+  - Once the script exits these blocks, the default AppleScript behavior for the specified attributes is restored. 
+  - You can also simply use end instead of end considering or end ignoring.
+
+### `with timeout...end timeout`
+
+The `with timeout...end timeout` statements in AppleScript allow you to override the default time limit for commands sent to other applications. 
+Normally, AppleScript waits about 2 minutes (120 seconds) for an application to respond to a command before returning a "timed out" error. 
+This block lets you change that limit for specific sections of your code. 
+
+- Purpose
+  - The primary purpose is to handle unresponsive or slow applications. 
+  - For commands that may take longer than the default timeout period (e.g., querying a large database or performing a complex operation), you can increase the time limit to prevent the script from failing.
+- Syntax
+  - The structure is `with timeout` of <integer> seconds ... `end timeout`, where <integer> is the number of seconds to wait before timing out.
+- Scope
+  - The custom timeout limit only applies to the commands placed inside the with timeout block. 
+  - Any commands outside of the block will use the standard default timeout.
+- Applicability
+  - The timeout only applies to commands sent to other applications. 
+  - It does not affect delays or operations that run within the script itself. 
+  - For example, a delay command will not be affected by a with timeout block.
+- Error handling
+  - You can use a `try...end try` block in conjunction with `with timeout` to catch the timeout error and handle it gracefully, rather than letting the script stop.
+
+  Example
+```shell
+try
+	with timeout of 3 seconds
+		display dialog "Quick! Type your name!" default answer ""
+		set userPrompt to text returned of result
+		
+		if userPrompt is not "" then
+			display dialog "Good job!"
+		end if
+	end timeout
+	
+on error number -1712 -- -1712 = timeout error
+	-- Close any lingering dialogs before showing alert
+	tell application "System Events"
+		try
+			keystroke "." using {command down} -- simulates ⌘+. to cancel dialogs
+		end try
+	end tell
+	
+	display alert "Too Slow!"
+end try
+
+display dialog "Script complete!"
+```
