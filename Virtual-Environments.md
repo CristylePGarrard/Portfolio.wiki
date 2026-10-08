@@ -6,6 +6,21 @@ This guide covers creating, managing, and troubleshooting isolated Python virtua
 
 Virtual environments create an isolated environment for Python projects. This ensures that project-specific packages (such as `pandas`, `Selenium`, or `BeautifulSoup`) don't conflict with system libraries or other project dependencies.
 
+---
+
+## 🚀 Quick Start Workflow
+
+### 1. Create a Virtual Environment
+
+Navigate to your project root directory and run:
+
+
+Standard creation command (creates a directory named .venv)
+```bash
+python3 -m venv .venv
+```
+
+**NOTE** Standard naming conventions use `.venv` or `venv`. Using `.venv` keeps the directory hidden in Unix-based file systems.
 
 Installationn
 
